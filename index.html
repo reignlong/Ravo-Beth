@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ravo by Beth — Revolutionizing Tailoring | ravobybeth.co.uk</title>
+  <meta name="description" content="Ravo by Beth — AI-powered mobile tailoring, sustainable fabrics, and precision fittings. Book a mobile measurement in the UK." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --emerald:#013220;
+      --champagne:#f2e9d8;
+      --cream:#fffdf6;
+      --muted:#6b6b6b;
+      --black:#0b0b0b;
+      --glass: rgba(255,255,255,0.06);
+      --radius:14px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;scroll-behavior:smooth;}
+    a{color:inherit;text-decoration:none}
+
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .narrow{max-width:900px;margin:0 auto}
+
+    .hero{
+      background: linear-gradient(180deg,var(--emerald) 0%, #01402a 100%);
+      color:var(--champagne);
+      padding:36px 0 64px;
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+    .brand-name{font-family: 'Playfair Display', serif; font-size:20px; font-weight:600; letter-spacing:0.6px}
+    .brand-tag{font-size:12px;color:var(--champagne);opacity:0.95}
+    .contact a{color:var(--champagne);font-weight:600}
+
+    .hero-content{text-align:center;padding:36px 0}
+    .hero-title{font-family:'Playfair Display',serif;font-size:46px;margin:6px 0 8px}
+    .hero-sub{font-size:18px;margin:0 0 8px;color: #e9e1cf}
+    .hero-note{color: #f6efe0;margin-bottom:18px;opacity:0.95}
+    .hero-ctas .btn{margin:8px}
+
+    .btn{
+      display:inline-block;padding:12px 18px;border-radius:10px;font-weight:600;transition:all .18s ease;cursor:pointer;
+    }
+    .btn.primary{background:var(--champagne);color:var(--emerald);box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+    .btn.primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,0.16)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.12);color:var(--champagne)}
+    .btn.whatsapp{background:#25d366;color:#fff;border-radius:10px;padding:10px 14px}
+
+    .section{padding:56px 0}
+    .section.light{background:var(--cream)}
+    .section h2{text-align:center;font-family:'Playfair Display',serif;margin:0 0 12px;font-size:28px}
+    .lead{text-align:center;color:var(--muted);max-width:760px;margin:10px auto 28px}
+
+    .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .feature{background:#fff;border-radius:12px;padding:18px;border:1px solid #eee;box-shadow:0 8px 18px rgba(2,6,8,0.03)}
+    .feature-title{font-weight:600;color:var(--emerald);margin-bottom:8px}
+    .feature-desc{color:var(--muted);font-size:14px}
+
+    .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    .step{background:var(--glass);padding:16px;border-radius:12px;color:var(--cream);border:1px solid rgba(255,255,255,0.04)}
+
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    .price-card{background:#fff;padding:18px;border-radius:14px;border:1px solid #eee;box-shadow:0 8px 18px rgba(2,6,8,0.03);text-align:center}
+    .price-card.featured{background:linear-gradient(180deg,#fffdfa,#fff3e6);transform:translateY(-6px)}
+    .price-title{font-weight:700;color:var(--emerald);margin-bottom:8px}
+    .price-amt{font-size:20px;font-weight:700;margin-bottom:8px}
+    .price-card .note{font-size:12px;color:var(--muted)}
+
+    .carousel{position:relative;margin-top:18px;display:flex;align-items:center;gap:10px}
+    .carousel-track{display:flex;gap:18px;overflow:hidden;padding:6px;border-radius:12px;transition: transform 0.5s ease-in-out;}
+    .testimonial{min-width:320px;max-width:520px;background:#fff;padding:18px;border-radius:12px;border:1px solid #eee;box-shadow:0 10px 24px rgba(2,6,8,0.04)}
+    .testimonial p{margin:0 0 8px;color:var(--muted);font-size:15px}
+    .testimonial footer{color:var(--emerald);font-weight:700;font-size:13px}
+
+    .carousel-arrow{background:transparent;border:0;font-size:34px;color:var(--emerald);cursor:pointer;width:44px;height:44px}
+    .carousel-arrow:focus{outline:none}
+    .carousel-arrow:hover{color:#01402a}
+
+    .booking-form{margin-top:16px;display:block}
+    .form-row{display:flex;gap:12px}
+    .float-label{display:block;position:relative}
+    .float-label input{width:100%;padding:14px;border-radius:10px;border:1px solid #ddd;background:#fff;font-size:14px}
+    .float-label input:focus{border-color:var(--emerald);box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);}
+    .float-label span{position:absolute;left:14px;top:10px;color:var(--muted);font-size:12px;pointer-events:none;transform-origin:left top;transition:all .14s ease}
+    .float-label input:focus + span,
+    .float-label input:not(:placeholder-shown) + span{transform:translateY(-18px) scale(.92);color:var(--emerald)}
+
+    .form-actions{display:flex;gap:12px;margin-top:12px;align-items:center}
+
+    .success{color:green;margin-top:12px;text-align:center}
+    .hidden{display:none}
+
+    .site-footer{background:#0b0b0b;color:var(--champagne);padding:18px 0;margin-top:26px}
+    .site-footer .container{display:flex;justify-content:space-between;align-items:center}
+    .footer-left .brand-small{font-family:'Playfair Display',serif;font-size:18px}
+    .footer-txt{color:var(--champagne);opacity:0.95;font-size:13px}
+
+    .float-whatsapp{
+      position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:12px 16px;border-radius:50px;font-weight:700;box-shadow:0 8px 28px rgba(0,0,0,0.18);z-index:999;
+    }
+
+    @media (max-width:900px){
+      .features-grid, .steps, .pricing-grid{grid-template-columns:1fr}
+      .form-row{flex-direction:column}
+      .hero-title{font-size:36px}
+      .carousel-track{padding:0}
+    }
+  </style>
+</head>
+<body>
+  <a class="float-whatsapp" href="https://wa.me/447765740731?text=Hi%20Ravo%20by%20Beth%20-%20I%20want%20to%20book%20a%20mobile%20measurement" target="_blank" rel="noopener">Book via WhatsApp</a>
+
+  <header class="hero">
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">
+          <div class="brand-name">Ravo by Beth</div>
+          <div class="brand-tag">Revolutionizing Tailoring</div>
+        </div>
+        <div class="contact">Call / WhatsApp (UK): <a href="tel:+447765740731">+44 7765 740731</a></div>
+      </nav>
+
+      <div class="hero-content">
+        <h1 class="hero-title">Ravo by Beth</h1>
+        <p class="hero-sub">Revolutionizing Tailoring through AI, Sustainability & Mobile Innovation</p>
+        <p class="hero-note">Crafted for the next generation — precise fits, fast delivery, and eco-conscious materials.</p>
+
+        <div class="hero-ctas">
+          <a class="btn primary" href="#book">Book a Mobile Measurement</a>
+          <a class="btn ghost" href="#ai">AI Measurement (Coming Soon)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="ai" class="section light">
+      <div class="container narrow">
+        <h2>AI Measurement & 3D Preview</h2>
+        <p class="lead">Fast, precise measurement capture and pattern generation — UI ready now. Full body-scan integration available soon.</p>
+
+        <div class="features-grid">
+          <div class="feature">
+            <div class="feature-title">No Tape Needed</div>
+            <div class="feature-desc">AI-guided scans and accurate measurement capture performed by our trained mobile tailor.</div>
+          </div>
+          <div class="feature">
+            <div class="feature-title">Fewer Measurement Errors</div>
+            <div class="feature-desc">Consistent, repeatable measurements — less rework and better fit.</div>
+          </div>
+          <div class="feature">
+            <div class="feature-title">Faster Pattern Drafting</div>
+            <div class="feature-desc">Measurements turned into ready-to-adjust digital patterns for quick production.</div>
+          </div>
+          <div class="feature">
+            <div class="feature-title">3D Fit Preview</div>
+            <div class="feature-desc">Placeholder viewer ready for future 3D model integrations and try-on previews.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container narrow">
+        <h2>How It Works</h2>
+        <div class="steps">
+          <div class="step">1 — Book a mobile scan. We visit you in the UK.</div>
+          <div class="step">2 — We capture measurements with our AI-assisted workflow.</div>
+          <div class="step">3 — We draft patterns and begin production.</div>
+          <div class="step">4 — Final fitting & delivery.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section light">
+      <div class="container narrow">
+        <h2>Services & Pricing</h2>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-title">Mobile Measurement</div>
+            <div class="price-amt">From £50<br><span class="note">(Starting price — quote-based)</span></div>
+            <div class="price-desc">In-home precision measurements and fitting consultation.</div>
+          </div>
+          <div class="price-card featured">
+            <div class="badge">Most Popular</div>
+            <div class="price-title">Custom Outfit</div>
+            <div class="price-amt">Quote-based</div>
+            <div class="price-desc">Bespoke tailoring with sustainable fabric options.</div>
+          </div>
+          <div class="price-card">
+            <div class="price-title">AI Measurement (Beta)</div>
+            <div class="price-amt">Coming Soon</div>
+            <div class="price-desc">Remote self-scan option for future bookings.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section">
+      <div class="container narrow">
+        <h2>What Early Clients Say</h2>
+
+        <div class="carousel" id="testimonialCarousel" aria-live="polite">
+          <button class="carousel-arrow left" data-dir="-1" aria-label="Previous">‹</button>
+          <div class="carousel-track">
+            <blockquote class="testimonial">
+              <p>Fast, accurate and very professional. The mobile tailoring is a game changer.</p>
+              <footer>— R.H</footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>Love the AI measurement idea. Saves so much time.</p>
+              <footer>— A.L</footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>Excellent experience and attentive service. Highly recommended.</p>
+              <footer>— A.M</footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>Quick, reliable and convenient. Great fit on my outfit.</p>
+              <footer>— 3.Q</footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>Very professional and friendly. Loved the custom finish.</p>
+              <footer>— J.B</footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>Efficient, neat and precise — exactly what I needed.</p>
+              <footer>— S.P</footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>Top quality tailoring and great communication throughout.</p>
+              <footer>— M.S</footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>The mobile service saved me time and the fit was perfect.</p>
+              <footer>— K.A</footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>Stylish results and excellent craftsmanship. Will order again.</p>
+              <footer>— R.D</footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>Fast response and the fit was impeccable — brilliant work.</p>
+              <footer>— H.J</footer>
+            </blockquote>
+            <blockquote class="testimonial">
+              <p>Professional approach and high-quality finishing. Very happy.</p>
+              <footer>— L.L</footer>
+            </blockquote>
+          </div>
+          <button class="carousel-arrow right" data-dir="1" aria-label="Next">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="section light">
+      <div class="container narrow">
+        <h2>Book a Mobile Measurement</h2>
+        <p class="lead">We’ll come to your home or office in the UK. Fill the form or book directly on WhatsApp.</p>
+
+        <form id="bookingForm" class="booking-form" onsubmit="return handleBooking(event)">
+          <div class="form-row">
+            <label class="float-label">
+              <input id="clientName" type="text" required />
+              <span>Full name</span>
+            </label>
+
+            <label class="float-label">
+              <input id="clientPhone" type="tel" required />
+              <span>WhatsApp number (include country code, e.g., +44)</span>
+            </label>
+          </div>
+
+          <label class="float-label">
+            <input id="clientLocation" type="text" required />
+            <span>Address / Area</span>
+          </label>
+
+          <label class="float-label">
+            <input id="serviceType" type="text" placeholder="e.g., Bridal, Men's Suit, Casual" />
+            <span>Service required</span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Submit Booking</button>
+            <a class="btn whatsapp" href="https://wa.me/447765740731?text=Hi%20I%20want%20to%20book%20a%20mobile%20measurement%20-%20please%20help" target="_blank" rel="noopener">Book via WhatsApp</a>
+          </div>
+        </form>
+
+        <p id="bookingSuccess" class="success hidden">✔ Booking submitted. We'll contact you on WhatsApp shortly.</p>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container narrow">
+        <h2>About Ravo by Beth</h2>
+        <p class="lead">Ravo by Beth brings precise tailoring to your doorstep. We combine AI-assisted measurement workflows with sustainable fabrics and expert craftsmanship to deliver perfectly fitted garments with minimal waste.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-left">
+        <div class="brand-small">Ravo by Beth</div>
+        <div class="footer-txt">ravobybeth.co.uk • Call / WhatsApp: <a href="tel:+447765740
